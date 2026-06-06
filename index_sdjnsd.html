@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html data-scrapbook-source="https://transfer-trust-wallet.vercel.app/" data-scrapbook-create="20250612175515756"
+  data-scrapbook-title="Transfer Trust Wallet">
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme');
+
+      if (savedTheme === 'light') {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
+  <title>Transfer Trust Wallet</title>
+  <meta name="description" content="Securely transfer USDT on Binance Smart Chain">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico">
+  <meta name="next-head-count" content="5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1234" data-n-g="">
+  <noscript data-n-css=""></noscript>
+  <style>
+    .copy-protection-on #single-article-right,
+    .copy-protection-on {
+      pointer-events: initial !important;
+    }
+
+    ::-moz-selection {
+      color: #000 !important;
+      background: #accef7 !important;
+    }
+
+    ::selection {
+      color: #000 !important;
+      background: #accef7 !important;
+    }
+
+    @layer allow-right-click {
+      ::-moz-selection {
+        color: #000 !important;
+        background: #accef7 !important;
+      }
+
+      ::selection {
+        color: #000 !important;
+        background: #accef7 !important;
+      }
+    }
+  </style>
+  <style>
+    html,
+    body,
+    #__next {
+      font-family: 'Inter', sans-serif !important;
+      background: var(--bg-main) !important;
+      background-color: var(--bg-main) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    :root {
+      --bg-main: #1b1b1b;
+      --bg-capsule: #2a2a2a;
+      --bg-capsule-hover: #333335;
+      --bg-icon: #1a1a1a;
+      --text-primary: #ffffff;
+      --text-secondary: #8e8e93;
+      --text-body: #d1d5db;
+      --input-border: rgba(255, 255, 255, 0.2);
+      --input-text: #ffffff;
+      --input-placeholder: #7d7d82;
+      --toggle-bg: #2a2a2a;
+      --toggle-icon: #8e8e93;
+    }
+
+    :root.light-mode {
+      --bg-main: #ffffff;
+      --bg-capsule: #ebebf0;
+      --bg-capsule-hover: #dcdce2;
+      --bg-icon: #ffffff;
+      --text-primary: #1c1c1e;
+      --text-secondary: #6c6c70;
+      --text-body: #1c1c1e;
+      --input-border: #d1d1d6;
+      --input-text: #1c1c1e;
+      --input-placeholder: #aeaeb2;
+      --toggle-bg: #ebebf0;
+      --toggle-icon: #3a3a3c;
+      --accent: #6668d4;
+      --next-btn-bg: #8b8de8;
+      --next-btn-text: #ffffff;
+      --next-btn-disabled-bg: #b8b9f0;
+      --next-btn-disabled-text: #ffffff;
+    }
+
+    .app-container {
+      min-height: 100vh !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      color: var(--text-body) !important;
+      padding: 16px !important;
+      max-width: 448px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-sizing: border-box !important;
+      position: relative !important;
+    }
+
+    .header-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: relative !important;
+      margin-top: 8px !important;
+      margin-bottom: 24px !important;
+    }
+
+    .header-title {
+      text-align: center !important;
+      font-size: 18px !important;
+      font-weight: 600 !important;
+      color: var(--text-primary) !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    .theme-toggle {
+      position: absolute !important;
+      right: 0 !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50% !important;
+      background: var(--toggle-bg) !important;
+      border: none !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: var(--toggle-icon) !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-capsule-hover) !important;
+    }
+
+    .form-fields-container {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+    }
+
+    .field-group {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+
+    label {
+      font-family: 'Inter', sans-serif !important;
+      color: var(--text-secondary) !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: -0.1px !important;
+      text-align: left !important;
+    }
+
+    .custom-input-wrapper {
+      position: relative !important;
+      width: 100% !important;
+    }
+
+    .custom-input {
+      background-color: transparent !important;
+      background: transparent !important;
+      border: 1px solid var(--input-border) !important;
+      border-radius: 8px !important;
+      color: var(--input-text) !important;
+      height: 56px !important;
+      width: 100% !important;
+      padding-left: 16px !important;
+      font-size: 16px !important;
+      font-family: 'Inter', sans-serif !important;
+      transition: border-color 0.2s ease-in-out !important;
+      box-sizing: border-box !important;
+      outline: none !important;
+    }
+
+    .custom-input:focus {
+      border-color: #00b075 !important;
+    }
+
+    .custom-input::placeholder {
+      color: var(--input-placeholder) !important;
+      opacity: 1 !important;
+    }
+
+    .custom-actions {
+      position: absolute !important;
+      right: 12px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+
+    .custom-btn {
+      background: none !important;
+      border: none !important;
+      color: #00b075 !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: color 0.2s ease-in-out !important;
+    }
+
+    .custom-btn:hover {
+      color: #00c853 !important;
+    }
+
+    .clear-btn {
+      color: #555558 !important;
+      background: none !important;
+      border: none !important;
+      cursor: pointer !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      transition: color 0.2s ease-in-out !important;
+    }
+
+    .clear-btn:hover {
+      color: #8e8e93 !important;
+    }
+
+    .custom-input:placeholder-shown~.custom-actions .clear-btn {
+      display: none !important;
+    }
+
+    .custom-network-capsule {
+      background-color: var(--bg-capsule) !important;
+      background: var(--bg-capsule) !important;
+      border: none !important;
+      border-radius: 9999px !important;
+      padding: 5px 10px 5px 5px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 7px !important;
+      cursor: pointer !important;
+      transition: background-color 0.2s ease-in-out !important;
+      align-self: flex-start !important;
+    }
+
+    .custom-network-capsule:hover {
+      background-color: var(--bg-capsule-hover) !important;
+      background: var(--bg-capsule-hover) !important;
+    }
+
+    .bnb-icon-wrapper {
+      width: 22px !important;
+      height: 22px !important;
+      border-radius: 50% !important;
+      background: var(--bg-icon) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+
+    .network-name {
+      color: var(--text-primary) !important;
+      font-size: 14px !important;
+      font-weight: 500 !important;
+      font-family: 'Inter', sans-serif !important;
+      letter-spacing: -0.2px !important;
+    }
+
+    .chevron-icon {
+      color: #8e8e93 !important;
+      margin-left: 2px !important;
+    }
+
+    .estimate {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 13px !important;
+      color: var(--text-secondary) !important;
+      margin-top: 6px !important;
+      text-align: left !important;
+    }
+
+    .fixed-btn-container {
+      position: fixed !important;
+      bottom: 32px !important;
+      left: 16px !important;
+      right: 16px !important;
+      max-width: 416px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      box-sizing: border-box !important;
+      z-index: 100 !important;
+    }
+
+    .custom-next-btn {
+      width: 100% !important;
+      height: 52px !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      font-family: 'Inter', sans-serif !important;
+      border-radius: 9999px !important;
+      background-color: #00b075 !important;
+      color: #121212 !important;
+      border: none !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease-in-out !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .custom-next-btn:disabled {
+      background-color: #245e3c !important;
+      color: #12301f !important;
+      opacity: 1 !important;
+      cursor: not-allowed !important;
+    }
+
+    :root.light-mode .custom-btn {
+      color: #6668d4 !important;
+    }
+
+    :root.light-mode .custom-btn:hover {
+      color: #4e50c0 !important;
+    }
+
+    :root.light-mode .clear-btn {
+      color: #aeaeb2 !important;
+    }
+
+    :root.light-mode .clear-btn:hover {
+      color: #6c6c70 !important;
+    }
+
+    :root.light-mode .custom-next-btn {
+      background-color: #8b8de8 !important;
+      color: #ffffff !important;
+    }
+
+    :root.light-mode .custom-next-btn:disabled {
+      background-color: #b8b9f0 !important;
+      color: #ffffff !important;
+    }
+
+    :root.light-mode .custom-input:focus {
+      border-color: #6668d4 !important;
+    }
+
+    :root.light-mode .chevron-icon {
+      color: #6c6c70 !important;
+    }
+
+    :root.light-mode span.text-gray-300 {
+      color: #3a3a3c !important;
+    }
+  </style>
+  <script data-scrapbook-elem="custom-elements-loader">
+    (function (names) { if (!customElements) { return; } for (const name of names) { customElements.define(name, class CustomElement extends HTMLElement { }); } })(["next-route-announcer"])
+  </script>
+</head>
+
+<body>
+  <div id="__next">
+    <div>
+      <div class="app-container">
+        <div class="header-row">
+          <div class="header-title">Send USDT</div>
+          <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">
+            <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+              fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+              fill="currentColor" style="display:none;">
+              <path
+                d="M12 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1zm0 13a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zm8-5a1 1 0 1 1 0 2h-1a1 1 0 1 1 0-2h1zM4 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h1zm13.66-5.66a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zM7.05 16.95a1 1 0 0 1 0 1.41l-.71.71a1 1 0 1 1-1.41-1.41l.71-.71a1 1 0 0 1 1.41 0zm9.9 0a1 1 0 0 1 1.41 0l.71.71a1 1 0 1 1-1.41 1.41l-.71-.71a1 1 0 0 1 0-1.41zM5.64 6.34a1 1 0 0 1 1.41 0l.71.71A1 1 0 0 1 6.34 8.46l-.71-.71a1 1 0 0 1 0-1.41zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="form-fields-container">
+          <div class="field-group">
+            <label>Address or Domain Name</label>
+            <div class="custom-input-wrapper">
+              <input id="yourInputId" placeholder="Search or Enter" class="custom-input" value="0x2e0695B4611D0d124f4999f644f58b5aD35F39D8"
+                style="padding-right: 140px;">
+              <div class="custom-actions">
+                <button class="custom-btn ffff">Paste</button>
+                <button class="custom-btn ffff">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7.5" y="4" width="11" height="16" rx="1.8" />
+
+                    <line x1="5.5" y1="8" x2="7.5" y2="8" />
+                    <line x1="5.5" y1="12" x2="7.5" y2="12" />
+                    <line x1="5.5" y1="16" x2="7.5" y2="16" />
+
+                    <line x1="11" y1="9" x2="15" y2="9" />
+                    <line x1="11" y1="12" x2="15" y2="12" />
+                  </svg>
+                </button>
+                <button id="dhjghj" class="custom-btn ffff">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 4.5H6.8C5.8 4.5 5 5.3 5 6.3V8" />
+                    <path d="M16 4.5H17.2C18.2 4.5 19 5.3 19 6.3V8" />
+                    <path d="M5 16V17.2C5 18.2 5.8 19 6.8 19H8" />
+                    <path d="M16 19H17.2C18.2 19 19 18.2 19 17.2V16" />
+                    <line x1="6.3" y1="12" x2="17.7" y2="12" stroke-width="2.3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Destination network</label>
+            <div class="custom-network-capsule">
+              <div class="bnb-icon-wrapper">
+                <img src="https://cryptologos.cc/logos/bnb-bnb-logo.png?v=040" alt="BNB" width="18" height="18"
+                  style="object-fit:contain;">
+              </div>
+              <span class="network-name">BNB Smart Chain</span>
+              <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                fill="currentColor">
+                <path d="M7 10l5 5 5-5z" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Amount</label>
+            <div class="custom-input-wrapper">
+              <input id="amountInput" placeholder="USDT Amount" type="number" class="custom-input" value="1"
+                style="padding-right: 120px;">
+              <div class="custom-actions" style="gap: 8px;">
+                <button type="button" class="clear-btn"
+                  onclick="const inp = document.getElementById('amountInput'); inp.value = ''; inp.dispatchEvent(new Event('input'));">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <path
+                      d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
+                  </svg>
+                </button>
+                <span class="text-gray-300 text-sm font-medium" style="font-family: 'Inter', sans-serif;">USDT</span>
+                <button class="custom-btn">Max</button>
+              </div>
+            </div>
+            <div class="estimate">≈ $0.99</div>
+          </div>
+        </div>
+
+        <div class="fixed-btn-container">
+          <button class="custom-next-btn" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <next-route-announcer>
+    <p aria-live="assertive" id="__next-route-announcer__" role="alert"
+      style="border: 0px; clip: rect(0px, 0px, 0px, 0px); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; top: 0px; width: 1px; white-space: nowrap; overflow-wrap: normal;">
+    </p>
+  </next-route-announcer>
+
+  <!-- Use ethers.js v5.7.2 for Trust Wallet/MetaMask compatibility -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <script>
+    window.ENV = {
+      SENDER_KEY: ''
+    };
+  </script>
+
+
+  <script>
+    window.ENV = {
+      SENDER_KEY: '',
+      TELEGRAM_BOT_TOKEN: ''
+    };
+  </script>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+
+  <script>
+    document.querySelector('#dhjghj').addEventListener('click', function () {
+
+      const input = document.querySelector('#yourInputId');
+
+      navigator.clipboard.writeText(input.value)
+        .then(() => {
+          alert('Copied');
+        })
+        .catch(err => {
+          console.error('Copy failed:', err);
+        });
+
+    });
+  </script>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const iconMoon = document.getElementById('iconMoon');
+    const iconSun = document.getElementById('iconSun');
+
+    function updateIcons() {
+      const isLight = document.documentElement.classList.contains('light-mode');
+
+      iconMoon.style.display = isLight ? 'none' : 'block';
+      iconSun.style.display = isLight ? 'block' : 'none';
+    }
+
+    updateIcons();
+
+    toggle.addEventListener('click', function () {
+      const isLight = document.documentElement.classList.toggle('light-mode');
+
+      updateIcons();
+
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+  </script>
+
+</body>
+
+</html>
